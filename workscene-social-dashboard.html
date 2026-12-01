@@ -33,7 +33,7 @@
 
 <div class="header">
   <h1>Workscene · Social Media Performance</h1>
-  <span class="date-range">Mar 2026 – Oct 2026</span>
+  <span class="date-range">Apr 2026 – Nov 2026</span>
 </div>
 
 <div class="tabs" id="tabs">
@@ -50,32 +50,32 @@
 <div class="footer">socialsenses. &nbsp;·&nbsp; Updated monthly</div>
 
 <script>
-const months = ['Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
+const months = ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
 
 const platforms = {
   facebook: {
     color: '#378ADD',
-    reachLabel: 'Organic reach',
+    reachLabel: 'Organic views',
     intLabel: 'Interactions',
-    reach:        { label: 'Organic reach',  values: [15116, 8974, 10112, 19397, 24862, 20324, 25191, 11977] },
-    followers:    { label: 'Followers',      values: [13708, 13748, 13778, 13898, 14026, 14119, 14108, 14136], stepSize: 100 },
-    interactions: { label: 'Interactions',   values: [292, 109, 182, 476, 817, 446, 199, 305], stepSize: 50 }
+    reach:        { label: 'Organic views', values: [8974, 10112, 19397, 24862, 20324, 25191, 11977, 19006] },
+    followers:    { label: 'Followers',     values: [13748, 13778, 13898, 14026, 14119, 14108, 14136, 14273], stepSize: 100 },
+    interactions: { label: 'Interactions',  values: [109, 182, 476, 817, 446, 199, 305, 781], stepSize: 50 }
   },
   instagram: {
     color: '#D4537E',
     reachLabel: 'Organic reach',
     intLabel: 'Interactions',
-    reach:        { label: 'Organic reach',  values: [27000, 19762, 26858, 30784, 26510, 29779, 21233, 22890] },
-    followers:    { label: 'Followers',      values: [7664, 7672, 7985, 8133, 8226, 8451, 8485, 8584], stepSize: 100 },
-    interactions: { label: 'Interactions',   values: [1100, 617, 3465, 1633, 1030, 1370, 884, 872] }
+    reach:        { label: 'Organic reach', values: [19762, 26858, 30784, 26510, 29779, 21233, 22890, 42874] },
+    followers:    { label: 'Followers',     values: [7672, 7985, 8133, 8226, 8451, 8485, 8584, 8750], stepSize: 100 },
+    interactions: { label: 'Interactions',  values: [617, 3465, 1633, 1030, 1370, 884, 872, 1665] }
   },
   tiktok: {
     color: '#1D9E75',
     reachLabel: 'Post views',
     intLabel: 'Likes, shares & saves',
-    reach:        { label: 'Post views',            values: [7300, 7411, 9778, 51300, 14300, 10400, 8600, 8900] },
-    followers:    { label: 'Followers',              values: [642, 651, 655, 733, 738, 740, 734, 736], stepSize: 50 },
-    interactions: { label: 'Likes, shares & saves', values: [125, 86, 108, 1637, 374, 173, 88, 95] }
+    reach:        { label: 'Post views',            values: [7411, 9778, 51300, 14300, 10400, 8600, 8900, 13400] },
+    followers:    { label: 'Followers',              values: [651, 655, 733, 738, 740, 734, 736, 740], stepSize: 50 },
+    interactions: { label: 'Likes, shares & saves', values: [86, 108, 1637, 374, 173, 88, 95, 203] }
   }
 };
 
@@ -102,7 +102,6 @@ function renderPlatform(key) {
   const p = platforms[key];
   document.documentElement.style.setProperty('--platform-color', p.color);
 
-  // Cards
   const cardsEl = document.getElementById('cards');
   cardsEl.innerHTML = '';
   [p.reach, p.followers, p.interactions].forEach(metric => {
@@ -117,7 +116,6 @@ function renderPlatform(key) {
     cardsEl.appendChild(card);
   });
 
-  // Charts
   chartInstances.forEach(c => c.destroy());
   chartInstances = [];
   const chartsEl = document.getElementById('charts');
@@ -161,7 +159,6 @@ function renderPlatform(key) {
   });
 }
 
-// Tab switching
 document.getElementById('tabs').addEventListener('click', e => {
   const tab = e.target.closest('.tab');
   if (!tab) return;
